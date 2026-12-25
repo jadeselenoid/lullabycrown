@@ -165,13 +165,15 @@ function toggleMute() { S.set.muted = !S.set.muted; save(); paintMute(); $$('[da
 /* ------------------------------------------------------------
    5. LATAR, CAHAYA, DAN BUTIRAN DI UDARA
    ------------------------------------------------------------ */
+/* posisi gambar supaya objek utamanya terlihat; part = lebar gambar yang tampak (0 sampai 1) */
+const focusAt = (src, part) => { const c = ((C.focus || {})[(src.match(/([\w-]+)\.\w+$/) || [])[1]] || 50) / 100; return part >= 1 ? '50%' : clamp((c - part / 2) / (1 - part), 0, 1) * 100 + '%'; };
 let bdTurn = 0, bdSrc = '';
 function backdrop(src, mood) {
   document.body.dataset.mood = mood || 'night';
   Motes.set(mood);
   if (!src || src === bdSrc) return; bdSrc = src;
   const layers = $$('#backdrop .bd'), img = new Image();
-  img.onload = () => { if (bdSrc !== src) return; bdTurn ^= 1; layers[bdTurn].style.backgroundImage = 'url("' + src + '")'; layers[bdTurn].classList.add('on'); layers[bdTurn ^ 1].classList.remove('on'); };
+  img.onload = () => { if (bdSrc !== src) return; bdTurn ^= 1; layers[bdTurn].style.backgroundImage = 'url("' + src + '")'; layers[bdTurn].style.backgroundPosition = focusAt(src, innerWidth / innerHeight / (16 / 9)) + ' 50%'; layers[bdTurn].classList.add('on'); layers[bdTurn ^ 1].classList.remove('on'); };
   img.src = src;
 }
 const Motes = {
@@ -314,7 +316,7 @@ function drawThread() {
   $('#threadlist').innerHTML = PASSAGES.map((p, i) => {
     const v = passageShare(i), st = S.done[p.id] ? 'done' : S.started && (v > 0 || i === S.last.i) ? 'now' : 'new';
     const word = { done: 'Burned Down', now: 'Burning', 'new': 'Unlit' }[st];
-    return '<li class="' + st + '"><button type="button" class="shine" data-read="' + p.id + '"><i class="knot"></i><span class="pic"><img loading="lazy" alt="" src="' + p.scene + '"></span>' +
+    return '<li class="' + st + '"><button type="button" class="shine" data-read="' + p.id + '"><i class="knot"></i><span class="pic"><img loading="lazy" alt="" style="object-position:' + focusAt(p.scene, .45) + ' 50%" src="' + p.scene + '"></span>' +
       '<span class="tx">' + (C.showPassageLabels ? '<small>' + esc(p.label) + '</small>' : '') + '<b>' + esc(p.title) + '</b><span class="meta"><i class="st"></i>' + word + '<em>' + p.minutes + ' min read</em></span><span class="pb"><i style="width:' + v * 100 + '%"></i></span></span></button></li>';
   }).join('');
   drawMarks(); paintSeg();
@@ -405,14 +407,20 @@ function drawRelics(arg) {
 }
 $('#cats').onclick = e => { const b = e.target.closest('[data-cat]'); if (b) { cat = b.dataset.cat; picked = ''; drawRelics(); } };
 $('#relicgrid').onclick = e => { const b = e.target.closest('[data-relic]'); if (b) { $$('.slot.on').forEach(x => x.classList.remove('on')); b.classList.add('on'); const nb = $('.nb', b); if (nb) nb.parentNode.removeChild(nb); relicInfo(byId(RELICS, b.dataset.relic), true); } };
+/* di layar kecil keterangan relik muncul sebagai lembar dari bawah; yang di belakangnya digelapkan */
+function sheetOpen(on) {
+  const box = $('#relicinfo'); let s = $('#relicscrim');
+  if (!s) { s = document.createElement('div'); s.id = 'relicscrim'; s.onclick = () => sheetOpen(false); box.parentNode.insertBefore(s, box); }
+  box.classList.toggle('open', on); document.body.classList.toggle('sheet-on', on);
+}
 function relicInfo(r, open) {
-  const box = $('#relicinfo'); box.classList.toggle('open', !!(r && open));
+  const box = $('#relicinfo'); sheetOpen(!!(r && open));
   if (!r) { box.innerHTML = '<p class="empty">No relics here yet. Objects, letters, and plaques are kept here as you find them in the story.</p>'; return; }
   picked = r.id; if (open || innerWidth > 1000) markSeen('r:', r);
   const shown = notesOf(r);
   box.innerHTML = '<button class="ico x" type="button" aria-label="Close">' + icon('close') + '</button><div class="ri-pic"><img alt="" src="' + r.image + '"></div><small class="kind">' + (CATS.find(c => c[0] === r.cat) || ['', ''])[1].replace(/s$/, '') + '</small><h3>' + esc(r.name) + '</h3><p>' + inline(r.desc) + '</p>' + notesHtml(shown, r.notes.length - shown.length) +
     '<div class="acts"><button type="button" class="gbtn shine" data-examine="' + r.id + '">Examine</button><button type="button" class="gbtn small" data-place="1">Read this scene</button></div>';
-  $('.x', box).onclick = () => box.classList.remove('open');
+  $('.x', box).onclick = () => sheetOpen(false);
   $('[data-place]', box).onclick = () => jumpTo(r.at[0], r.at[1]);
 }
 
@@ -425,7 +433,7 @@ function docHtml(md) {
     const l = raw.trim();
     if (/^\|/.test(l)) { table.push(l.replace(/^\||\|$/g, '').split('|').map(s => s.trim())); return; }
     flush();
-    if (!l) out += '<div class="gap"></div>';
+    if (!l || l === '=') out += '<div class="gap"></div>';
     else if (l === '---') out += '<hr>';
     else if (l.startsWith('## ')) out += '<h4>' + inline(l.slice(3)) + '</h4>';
     else if (l.startsWith('# ')) out += '<h3>' + inline(l.slice(2)) + '</h3>';
@@ -492,6 +500,12 @@ function examine(r) {
 /* ------------------------------------------------------------
    11. THE REALM: peta
    ------------------------------------------------------------ */
+/* di layar kecil peta digelapkan selama kartu tempat terbuka; ketuk bagian gelap untuk menutupnya */
+(() => {
+  const c = $('#placecard'), d = document.createElement('div'); d.id = 'placescrim'; c.parentNode.insertBefore(d, c);
+  d.onclick = () => { const x = $('.x', c); if (x) x.click(); };
+  new MutationObserver(() => document.body.classList.toggle('place-on', !c.hidden)).observe(c, { attributes: true, attributeFilter: ['hidden'] });
+})();
 const M = { id: '', x: 0, y: 0, z: 1, w: 0, h: 0, place: '' };
 function drawRealm(arg) {
   const want = arg && byId(PLACES, arg); if (want) M.id = want.map; if (!byId(MAPS, M.id)) M.id = MAPS[0].id;

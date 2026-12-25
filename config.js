@@ -19,6 +19,15 @@ window.NOVEL_CONFIG = {
     menuScene:  "assets/images/scenes/x_archive.webp"
   },
 
+  /* Letak objek utama gambar adegan dari kiri ke kanan (0 = kiri, 50 = tengah, 100 = kanan).
+     Di layar sempit, bagian inilah yang dijaga tetap terlihat. Yang tidak disebut dianggap 50. */
+  focus: {
+    s01:54, s02:53, s04:46, s05:52, s08:55, s09:62, s10:56, s11:42, s12:47, s12b:56,
+    s13:46, s14:57, s15:47, s16:55, s17:54, s18:52, s20:48, s21:58, s22:57, s23:40,
+    s24:45, s25:62, s26:42, s27:48, s28:42, s31:47, s32:62, s33:24, s34:62, s37:47,
+    s39:55, s40:48, s42:46, s43:55, s44:54, s45:52, x_archive:30, x_harbor:45, x_night:54, x_snow:52
+  },
+
   /* ---------- Musik ----------
      Untuk mengganti lagu: taruh berkas mp3 di assets/audio/ lalu ganti alamatnya di sini.
      Bagian cerita memilih musiknya lewat "music" di data/chapters.js. */
