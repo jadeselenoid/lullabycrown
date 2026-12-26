@@ -558,9 +558,12 @@ function placeCard(l, center) {
    12. BOOK OF NAMES
    ------------------------------------------------------------ */
 const isEntry = t => /^\*[^*]+\*$/.test(t);
-/* Baris prolog mendapat namanya ketika Maelis menceritakan siapa yang dibaringkan di peti (Bab 35).
-   Teks prolognya sendiri tidak berubah. */
-const NAMED_LATER = { prolog: { at: locate(['b35', 'Aku yang memandikannya.']), from: 'Tanpa nama.', to: 'Ysolde Velmere.' } };
+/* Baris prolog mendapat namanya ketika Maelis menceritakan siapa yang dibaringkan di peti (Bab 35),
+   dan baris epilog ketika Isaura menyebut nama anak ketiga belas. Teks ceritanya sendiri tidak berubah. */
+const NAMED_LATER = {
+  prolog: { at: locate(['b35', 'Aku yang memandikannya.']), from: 'Tanpa nama.', to: 'Ysolde Velmere.' },
+  epilog: { at: locate(['epilog', 'Namanya Elsie Rook.']), from: 'Belum ada nama.', to: 'Elsie Rook, tujuh tahun.' }
+};
 const entryText = p => { const n = NAMED_LATER[p.id]; return n && reached(n.at) ? p.paras[0].replace(n.from, n.to) : p.paras[0]; };
 function drawNames() {
   const list = PASSAGES.map((p, i) => ({ p, i })).filter(x => isEntry(x.p.paras[0]));
