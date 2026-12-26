@@ -18,12 +18,14 @@
      role    satu baris di bawah nama
      house   leluhur, kelompok, atau asal
      age     umur pada tahun 412
+     ages    (opsional) umur yang berganti seiring bacaan  [["id bagian","kalimat","umur"], ...]
      marks   ciri-ciri pendek
      desc    penjelasan awal, bebas bocoran
      later   catatan yang terbuka seiring bacaan  [["id bagian","kalimat","catatan"], ...]
    ============================================================ */
 window.NOVEL_CHARACTERS = [
 { id:"isaura", name:"Isaura Velmere", role:"Queen of Nythoria", house:"House Velmere", age:"25", portrait:"assets/images/characters/isaura.webp", face:"assets/images/characters/isaura-face.webp", scene:"assets/images/scenes/x_night.webp", group:"velmere",
+  ages:[["epilog","Umurnya tiga puluh lima","35"]],
   found:["b01","Lalu Isaura membuka Buku Nama"],
   marks:["mata amber gelap","menghitung ketika takut","suka duduk di anak tangga"],
   desc:"Ratu yang naik takhta pada umur dua puluh satu, sembilan hari sesudah ayahnya dimakamkan. Tiga musim panen gagal berturut-turut, dan hukum yang tua menunjuk kepadanya. Ia menerima itu dengan daftar yang rapi. Ia mencatat nama setiap orang yang mati kelaparan, pandai menawar harga gandum, dan hampir tidak pernah memakai kalimat yang dimulai dengan *aku ingin*.",
@@ -37,11 +39,13 @@ window.NOVEL_CHARACTERS = [
           { label:"Burial Shroud", portrait:"assets/images/characters/ysolde-burial-shroud.webp", face:"assets/images/characters/ysolde-burial-shroud-face.webp", scene:"assets/images/scenes/s05.webp", note:"Dalam kain pemakaman putih tanpa jahitan, dengan abu di dahi dan rambut yang dikepang orang lain. Beginilah ia ditemukan." } ], group:"kawan",
   /* setelah bagian ini terbaca, nama, asal, umur, dan kelompoknya berganti */
   reveal:{ found:["b22","Kamu kakakku"], name:"Ysolde Velmere", house:"House Velmere", age:"38 (appearance: 19)", group:"velmere" },
+  ages:[["b27","Umurmu tiga puluh sembilan","39 (appearance: 19)"],["epilog","Lilin tahun lalu masih menyala","49 (appearance: 19)"]],
   found:["b05","Kain itu jatuh dengan benar pada kali pertama"],
   marks:["mata merah","menolak memakai sepatu","menyusun benda menurut ukuran"],
   desc:"Gadis berambut hitam yang bangun dari peti di gua Draughmar dengan perut lapar, pendapat tentang segalanya, dan mata sewarna anggur di depan lilin. Bicaranya sopan dan tajam, dan suaranya tidak pernah naik. Ia tidak suka domba, tidak tahan didiamkan, dan tidak mau tidur kalau lampunya dimatikan.",
   later:[["b13","Aku suka nama","Ia bisa meminta nama seseorang dengan sangat manis. Orang yang memberikannya tidak bangun lagi."],["b22","Kamu kakakku","Ia bukan tunas dari tahun 318. Ia Ysolde Velmere, kakak Isaura, anak kedua Raja Halvard, yang namanya dibakar oleh ayahnya sendiri."],["b35","Umurnya baru sembilan","Pada umur sembilan ia tertimbun di sebuah lumbung, dan mendengar ayahnya memilih anak yang lain. Penjelasan ini tidak meringankan apa pun yang dilakukannya sesudahnya."],["b42","Ia menggigit benang itu.","Sekali saja, ia melepaskan sesuatu yang paling ingin dimilikinya, dan tidak pernah mengatakannya kepada siapa pun."]] },
 { id:"wren", name:"Wren Velmere", role:"Heir to the throne", house:"Houses Velmere and Orsolan", age:"9", portrait:"assets/images/characters/wren.webp", face:"assets/images/characters/wren-face.webp", scene:"assets/images/scenes/s17.webp", group:"velmere",
+  ages:[["epilog","Wren sudah sembilan belas tahun","19"]],
   found:["b02","Ia berumur sembilan tahun, dan di antara dua gigi depannya"],
   marks:["topi miring","saku penuh kancing","celah di gigi depan"],
   desc:"Putri Cassian dan Adela. Sakunya diatur menurut jenis benda, dan setiap benda punya riwayat yang harus didengarkan sampai selesai. Ia memelihara seekor katak bernama Tuan Untung dengan status tamu. Ia tidak takut kepada orang bermata merah, dan memanggilnya Kak Merah karena namanya selalu hilang dari kepalanya.",
@@ -50,6 +54,7 @@ window.NOVEL_CHARACTERS = [
     ["b44","Dia bohong. Jangan lupa marah","Ia menulis setiap malam supaya tidak lupa, dan supaya tetap marah."],
     ["epilog","Wren sudah sembilan belas tahun","Umurnya sembilan belas tahun, juru mudi kedua, dan masih marah."]] },
 { id:"cassian", name:"Cassian Velmere", role:"Bearer of the Sickle", house:"House Velmere, Order of the Sickle", age:"54", portrait:"assets/images/characters/cassian.webp", face:"assets/images/characters/cassian-face.webp", scene:"assets/images/scenes/s19.webp", group:"velmere",
+  ages:[["b39","tidak ada kata berikutnya","54 at his death"]],
   found:["b02","Cassian telah menggulung lengan jubah"],
   marks:["bekas luka bakar di telapak","selalu datang membawa sup","orang paling hati-hati"],
   desc:"Paman Isaura dan pemimpin Ordo Sabit, orang yang harus menjalankan Hukum Panen dengan tangannya sendiri. Dialah yang datang membawa semangkuk sup setiap kali Isaura demam atau bermimpi buruk. Ia menghafal semua kebiasaan keponakannya, dan menyimpan sesuatu yang belum pernah ia ceritakan.",
@@ -77,6 +82,7 @@ window.NOVEL_CHARACTERS = [
   later:[["b35","kata Maelis kemudian","Catatan itu keliru. Selama dua puluh tahun ia berbaring di dalam peti di sebelah putrinya yang lain, membayar segel dengan dirinya sedikit demi sedikit, mulai dari rasa dingin."]] },
 
 { id:"joss", name:"Joss Arden", role:"The queen’s guard and friend", house:"Gang Ragi, Aurelyth", age:"28", portrait:"assets/images/characters/joss.webp", face:"assets/images/characters/joss-face.webp", scene:"assets/images/scenes/s31.webp", group:"kawan",
+  ages:[["epilog","Joss menjatuhkan satu nampan penuh","38"]],
   found:["b01","kata Joss Arden"],
   marks:["alis tidak sama tinggi","menggoreskan namanya di mana-mana","suka bercerita tentang sup"],
   desc:"Anak tukang roti yang menjadi pengawal pribadi ratu. Ia menawarkan kuda, kapal, dan sebuah kota di seberang laut dengan nada orang yang sekadar bercerita. Di pagar, pelana, dan kolong meja istana ada goresan pisaunya: *J. Arden ada di sini.*",
@@ -84,6 +90,7 @@ window.NOVEL_CHARACTERS = [
     ["b34","Joss datang lewat pintu belakang","Orang yang tidak diingat siapa pun ternyata mata-mata yang sangat baik. Isaura menitipkan cap kerajaan kepadanya."],
     ["epilog","Joss menjatuhkan satu nampan penuh","Ia makan malam di toko roti itu setiap hari selama sepuluh tahun, dan akhirnya dipanggil dengan namanya lagi."]] },
 { id:"maren", name:"Maren Holt", role:"Archivist of Rumah Tinta", house:"Rumah Tinta", age:"34", portrait:"assets/images/characters/maren.webp", face:"assets/images/characters/maren-face.webp", scene:"assets/images/scenes/s11.webp", group:"kawan",
+  ages:[["epilog","Dan Maren tersenyum","44"]],
   found:["b11","Maren Holt menghitung sekali lagi"],
   marks:["dua pena patah di rambut","catatan di manset","tidak percaya kebetulan"],
   desc:"Perempuan yang menghitung lembar buku untuk memastikan tidak ada yang hilang, dan pada suatu malam mendapati satu lembar memang hilang. Dulu ia pelayan kecil di istana. Di bawah ranjangnya ada map yang tidak terdaftar, berisi tiga belas nama yang sudah dicarinya selama dua puluh tahun.",
@@ -92,12 +99,14 @@ window.NOVEL_CHARACTERS = [
     ["b44","Itu pertama kalinya Maren Holt memanggilnya kamu","Ia tidak memaafkan, dan tidak ada yang memintanya. Ia tetap menjahitkan halaman itu kembali."],
     ["epilog","Dan Maren tersenyum","Pernah tersenyum satu kali. Ada saksinya."]] },
 { id:"oswin", name:"Oswin Dray", role:"Chancellor", house:"The Velmere Crown", age:"61", portrait:"assets/images/characters/oswin.webp", face:"assets/images/characters/oswin-face.webp", scene:"assets/images/scenes/s28.webp", group:"kawan",
+  ages:[["b28","Oswin duduk di belakang mejanya","61 at his death"]],
   found:["b01","kata Oswin Dray"],
   marks:["jari bertinta","jenggot dipotong segaris","punya masalah pencernaan"],
   desc:"Orang yang selama empat tahun membantah pajak, tata bahasa, dan cara duduk ratunya. Menurutnya angka tidak bisa tersinggung, jadi selalu bisa dihitung ulang. Bantahannya adalah bentuk kesetiaan yang paling tidak nyaman di seluruh Velmarch.",
   later:[["b18","Oswin menunggunya di ruang kerja","Selama ratunya pergi ia menjaga negeri hampir sendirian. Ia lebih kurus, dan perlu membersihkan kacamatanya lama sekali ketika ratunya pulang."],
     ["b28","Oswin duduk di belakang mejanya","Penanya sudah dibersihkan dan ditaruh kembali di tempatnya. Kalimatnya yang terakhir belum selesai."]] },
 { id:"anselm", name:"Anselm Vey", role:"Copyist of Sicklemere", house:"Order of the Sickle", age:"26", portrait:"assets/images/characters/anselm.webp", face:"assets/images/characters/anselm-face.webp", scene:"assets/images/scenes/s37.webp", group:"kawan",
+  ages:[["b21","Yang tersisa hanya bunyi tali yang berputar pelan","26 at his death"]],
   found:["b02","Anselm Vey, Yang Mulia"],
   marks:["memindahkan laba-laba dengan cangkir","selalu dipotong saat bicara","teliti dengan tanggal"],
   desc:"Imam muda di arsip biara. Ia menemukan tanggal-tanggal yang tidak seharusnya berulang, dan mencoba membicarakannya dengan ratu pada malam yang paling tidak tepat. Ia lebih pandai menulis daripada bicara, dan kebanyakan orang tidak sempat menunggu akhir kalimatnya.",
@@ -106,6 +115,7 @@ window.NOVEL_CHARACTERS = [
     ["b38","Anselm Vey, imam. Ia tidak meracuni Lumbung Agung","Ia tidak bersalah. Ratu mengatakannya di depan Dewan, dengan kata yang sebenarnya."],
     ["b44","Setiap tahun, pada tanggal yang sama","Namanya dibacakan setiap tahun di halaman Lumbung Agung oleh orang yang menghukumnya."]] },
 { id:"emeric", name:"Emeric Thale", role:"The boy from Thalewick", house:"House Thale", age:"12", portrait:"assets/images/characters/emeric.webp", face:"assets/images/characters/emeric-face.webp", scene:"assets/images/scenes/s29.webp", group:"kawan",
+  ages:[["epilog","yang mengurus daftar barang di Rumah Tinta","22"]],
   found:["b20","Itu kursiku"],
   marks:["mengamati semuanya","tepung di lengan baju","keluar ruangan tanpa suara"],
   desc:"Putra sulung Renfrey Thale. Anak yang memperhatikan hal-hal kecil: kerah ayahnya, kuncir adiknya, tangan orang di atas taplak. Pada malam seorang tamu datang dengan kereta hitam, ia duduk di meja makan dan memperhatikan semuanya.",
@@ -125,6 +135,7 @@ window.NOVEL_CHARACTERS = [
   desc:"Pengurus jenazah dari rawa, dipanggil karena Oswin tidak mau dimakamkan oleh imam. Orang memberinya ruang dan tidak menawarinya kursi. Selama enam puluh tahun ia punya tujuh murid, dan yakin pernah ada yang kedelapan, yang wajahnya seperti noda di dalam ingatannya.",
   later:[["b38","Dia menulisnya juga; dia murid yang teliti","Ia mengenali tulisan muridnya di atas papan roti."],["b44","Ia membawa daftar muridnya","Nama itu sudah ditulisnya kembali di antara yang keempat dan yang kelima."]] },
 { id:"nell", name:"Nell Arden", role:"Baker of Gang Ragi", house:"Gang Ragi, Aurelyth", age:"55", portrait:"assets/images/characters/nell.webp", face:"assets/images/characters/nell-face.webp", scene:"assets/images/scenes/s09.webp", group:"kawan",
+  ages:[["epilog","Joss menjatuhkan satu nampan penuh","65"]],
   found:["b15","Nell Arden lebih kecil daripada di dalam ingatannya"],
   marks:["rambut digelung sendok kayu","alis yang tidak sama tinggi","sup yang jadi bahan perdebatan"],
   desc:"Ibu Joss. Ia memanggang roti dari kulit kayu dengan wajah seolah itu gandum terbaik, dan menambah segayung lagi setelah menghitung kepala. Di raknya ada tiga mangkuk, dan ia lupa yang satu milik siapa.",
@@ -133,6 +144,7 @@ window.NOVEL_CHARACTERS = [
     ["b44","Cuma supnya kebanyakan","Setiap hari supnya kebanyakan untuk satu orang. Ia tidak tahu kenapa."],
     ["epilog","Joss menjatuhkan satu nampan penuh","Suatu hari ia menyebut sebuah nama sambil menguleni, tanpa berhenti."]] },
 { id:"una", name:"Una Brannoch", role:"Elder of Skerrin", house:"The Skarne people", age:"77", portrait:"assets/images/characters/una.webp", face:"assets/images/characters/una-face.webp", scene:"assets/images/scenes/x_village.webp", group:"kawan",
+  ages:[["epilog","Una kirim salam","87"]],
   found:["b09","Una Brannoch sedang memotong roti"],
   marks:["rambut putih dikepang dua","jarum di kerah","menusuk jari sebelum roti pertama"],
   desc:"Perempuan yang mukanya cokelat berlipat seperti tanah yang dipangkunya. Ia tahu siapa Isaura sejak hari pertama dan tidak menjual namanya. Orang lembah menyebut tanah Yang Menunggu. Una menyebutnya Tetangga, dan membayarnya setitik setiap kali memotong roti.",
@@ -146,6 +158,7 @@ window.NOVEL_CHARACTERS = [
   later:[["b17","Adela Orsolan keluar dari tenda","Ia datang ke mulut Celah Orrin dengan pasukan dan pulang dengan gencatan senjata sampai panen."],["b39","Sisanya kapan-kapan","Yang di antara dia dan Cassian belum pernah benar-benar selesai."]] },
 
 { id:"corwin", name:"Corwin Pike", role:"Guide", house:"Skarne and anywhere else", age:"38", portrait:"assets/images/characters/corwin.webp", face:"assets/images/characters/corwin-face.webp", scene:"assets/images/scenes/s07.webp", group:"lain",
+  ages:[["b13","Ysolde memotong segenggam rambut dari kepala orang mati itu","38 at his death"]],
   found:["b08","Nama saya Corwin Pike"],
   marks:["mengaku hanya lewat","keledai yang lebih jujur","bicara sebelum ditanya"],
   desc:"Laki-laki yang sering lewat, membawa barang, kabar, dan sepasang mata yang tajam. Ia sopan, berguna, dan selalu memerlukan uang. Isaura membelinya dengan sebuah cincin. Orang lain bisa membelinya dengan harga yang lebih baik.",
@@ -159,6 +172,7 @@ window.NOVEL_CHARACTERS = [
     ["b40","kata Tobin Reeve dengan suara serak","Ia suka berenang. Sebelumnya tidak pernah ada orang yang menanyakan itu kepadanya."],
     ["b44","ada Tobin Reeve, yang sudah berminggu-minggu","Berminggu-minggu ia menggali di Ladang Hollin, dan menjadi pandai melakukannya dengan lembut."]] },
 { id:"hesper", name:"Hesper Lorne", role:"Loudest voice on the Granary Council", house:"The Granary Council", age:"58", portrait:"assets/images/characters/hesper.webp", face:"assets/images/characters/hesper-face.webp", scene:"assets/images/scenes/s38.webp", group:"lain",
+  ages:[["epilog","Hesper Lorne sudah menyerahkan kursinya","68"]],
   found:["b18","Hesper Lorne duduk di ujung meja"],
   marks:["kedua tangan di atas tongkat","sebelas suara","tidak bodoh"],
   desc:"Ia memegang suara sebelas kota dan duduk tegak seperti orang yang memegang sebelas kota. Ia menuntut hukuman mati dengan tenang, dan minta keberatannya dicatat dengan ejaan yang benar. Matanya tidak kenal ampun, termasuk kepada dirinya sendiri.",
@@ -180,6 +194,7 @@ window.NOVEL_CHARACTERS = [
   later:[["b17","Di bawahnya nama Bruder Ansgar","Ketika Cassian ragu, namanya yang muncul di bawah segel Sabit, dengan ancaman bagi siapa pun yang melindungi sang ratu."],
     ["b44","Bruder Ansgar sendiri yang membacakan surat pembubarannya","Ia tidak setuju Ordo dibubarkan, mengatakannya, dan tetap membacakan surat itu sampai selesai."]] },
 { id:"renfrey", name:"Renfrey Thale", role:"Lord of Thalewick", house:"House Thale", age:"45", portrait:"assets/images/characters/renfrey.webp", face:"assets/images/characters/renfrey-face.webp", scene:"assets/images/scenes/s20.webp", group:"lain",
+  ages:[["b31","Mereka di kebun.","45 at his death"]],
   found:["b20","kata Renfrey Thale"],
   marks:["kerah yang dicoba tiga kali","topi huruf T terlalu panjang"],
   desc:"Bangsawan hulu Wend, besar badannya dan hati-hati geraknya di rumahnya sendiri. Ia menulis surat-surat dengan tulisan tegas kepada orang yang salah. Ia mencintai kedua anaknya sama besar.",
@@ -187,6 +202,7 @@ window.NOVEL_CHARACTERS = [
     ["b38","Renfrey Thale yang membayar panahku","Ia yang membiayai panah Adela, dengan harapan jalan barat dibebaskan dari bea."],
     ["b39","Menguncir rambut anaknya setiap pagi","Namanya tercatat bukan sebagai pengkhianat, melainkan sebagai ayah yang menguncir rambut anaknya."]] },
 { id:"linnet", name:"Linnet Thale", role:"Emeric’s little sister", house:"House Thale", age:"Almost 9", portrait:"assets/images/characters/linnet.webp", face:"assets/images/characters/linnet-face.webp", scene:"assets/images/scenes/x_puri.webp", group:"lain",
+  ages:[["b31","Mereka di kebun.","Almost 9 at her death"]],
   found:["b20","kata Linnet."],
   marks:["kuncir yang miring","pita kuning","sendok ditinggal di mangkuk"],
   desc:"Umurnya hampir sembilan, dan bagian “hampir” itu penting. Ia mengikat pitanya sendiri, selalu miring, dan tidak mengizinkan siapa pun membetulkannya.",

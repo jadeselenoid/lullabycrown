@@ -55,6 +55,7 @@ const after = (a, b) => a[0] > b[0] || (a[0] === b[0] && a[1] >= b[1]);
 [RELICS, PEOPLE, PLACES].forEach(list => list.forEach(x => {
   x.at = locate(x.found);
   if (x.reveal) x.reveal.at = locate(x.reveal.found);
+  if (x.ages) x.ages = x.ages.map(l => ({ at: locate(l), text: l[2] }));
   x.notes = (x.later || []).map(l => ({ at: locate(l), text: l[2] }));
   if (x.unlock) x.unlockAt = locate(x.unlock);
 }));
@@ -346,7 +347,9 @@ const looksOf = c => c.forms && c.forms.length ? c.forms : [{ label: c.name, por
 const shroud = '<div class="shroud" aria-hidden="true"><svg viewBox="0 0 200 250"><path d="M100 22c-34 0-52 28-53 62-1 27-9 40-23 60C10 165 6 208 4 250h192c-2-42-6-85-20-106-14-20-22-33-23-60-1-34-19-62-53-62z"/><path class="f" d="M70 60c-8 40-6 90-26 190M100 40c-4 60 4 120-8 210M130 60c8 44 4 100 28 190M84 48c-6 60-6 130-22 200M116 48c8 66 8 130 20 202"/></svg></div>';
 /* tokoh tanpa gambar memakai huruf pertama namanya dan berkumpul di bagian bawah daftar */
 /* tokoh yang jati dirinya terungkap di tengah cerita: sebelum itu datanya yang lama, sesudahnya yang baru */
-const asKnown = c => c.reveal && reached(c.reveal.at) ? Object.assign({}, c, { name: c.reveal.name || c.name, role: c.reveal.role || c.role, house: c.reveal.house || c.house, age: c.reveal.age || c.age, group: c.reveal.group || c.group }) : c;
+const revealed = c => c.reveal && reached(c.reveal.at) ? Object.assign({}, c, { name: c.reveal.name || c.name, role: c.reveal.role || c.role, house: c.reveal.house || c.house, age: c.reveal.age || c.age, group: c.reveal.group || c.group }) : c;
+/* usia yang berubah mengikuti cerita: dipakai yang terakhir sudah dibaca */
+const asKnown = c => { const v = revealed(c), a = (c.ages || []).filter(l => reached(l.at)).pop(); return a ? Object.assign({}, v, { age: a.text }) : v; };
 const painted = c => looksOf(c).some(l => l.portrait);
 const monogram = c => '<span class="mono" aria-hidden="true">' + esc(c.name.charAt(0)) + '</span>';
 function drawNamed() {
