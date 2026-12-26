@@ -35,8 +35,8 @@ window.NOVEL_CHARACTERS = [
 { id:"ysolde", name:"Ysolde", role:"The One Who Woke", house:"Unknown", age:"About 19", 
   forms:[ { label:"Ysolde", portrait:"assets/images/characters/ysolde.webp", face:"assets/images/characters/ysolde-face.webp", scene:"assets/images/scenes/s42.webp", note:"Dalam gaun beludru merah tua yang dipanjangkan tiga kali, gaun terakhir yang ia pakai sebelum gelap." },
           { label:"Burial Shroud", portrait:"assets/images/characters/ysolde-burial-shroud.webp", face:"assets/images/characters/ysolde-burial-shroud-face.webp", scene:"assets/images/scenes/s05.webp", note:"Dalam kain pemakaman putih tanpa jahitan, dengan abu di dahi dan rambut yang dikepang orang lain. Beginilah ia ditemukan." } ], group:"kawan",
-  /* setelah bagian ini terbaca, nama, asal, dan kelompoknya berganti */
-  reveal:{ found:["b22","Kamu kakakku"], name:"Ysolde Velmere", house:"House Velmere", group:"velmere" },
+  /* setelah bagian ini terbaca, nama, asal, umur, dan kelompoknya berganti */
+  reveal:{ found:["b22","Kamu kakakku"], name:"Ysolde Velmere", house:"House Velmere", age:"38 (appearance: 19)", group:"velmere" },
   found:["b05","Kain itu jatuh dengan benar pada kali pertama"],
   marks:["mata merah","menolak memakai sepatu","menyusun benda menurut ukuran"],
   desc:"Gadis berambut hitam yang bangun dari peti di gua Draughmar dengan perut lapar, pendapat tentang segalanya, dan mata sewarna anggur di depan lilin. Bicaranya sopan dan tajam, dan suaranya tidak pernah naik. Ia tidak suka domba, tidak tahan didiamkan, dan tidak mau tidur kalau lampunya dimatikan.",
