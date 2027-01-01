@@ -669,7 +669,7 @@ function at(i, top, low) {
     R.now = i; backdrop(p.scene, p.mood); Sound.set(p.music, p.ambient); $('#r-title').textContent = p.title; Motes.set(p.mood);
   }
   advance(i, low); if (low >= p.paras.length - 1) burned(i);
-  const v = shareAt(i, top), left = Math.max(1, Math.round((1 - (p.cum[top] || 0) / p.size) * p.minutes));
+  const v = low >= p.paras.length - 1 ? 1 : clamp((p.cum[top] || 0) / p.size, 0, 1), left = Math.max(1, Math.round((1 - (p.cum[top] || 0) / p.size) * p.minutes));
   $('#rl-fill').style.width = v * 100 + '%'; $('#rl-text').textContent = pct(v); $('#r-sub').textContent = left + ' min left in this part';
   $('#hudcandle').style.setProperty('--burn', v); $('#hudcandle').classList.toggle('lit', i > 0);
   $('#r-mark').classList.toggle('on', S.marks.some(m => m.i === i && m.p === top)); save();
@@ -698,9 +698,6 @@ function advance(i, n) {
   list.forEach((t, k) => setTimeout(() => { if (screen !== 'reader') return; if (k === 0) Sound.fx(rel.length || !loc.length ? 'relic' : 'realm', rel.length ? 1 : .5); toast(t[0], t[1], t[2], t[3]); }, lead + 450 + k * 900));
 
 }
-/* benang merah: simpul untuk setiap bagian */
-$('#rl-track').insertAdjacentHTML('beforeend', PASSAGES.map(p => '<button type="button" class="kn" data-read="' + p.id + '" style="left:' + (p.before / TOTAL * 100).toFixed(2) + '%" aria-label="' + esc(p.title) + '" title="' + esc(p.title) + '"></button>').join(''));
-
 /* ----- 14a. Scroll Mode ----- */
 /* satu bab satu halaman gulir */
 $('#scrollview').addEventListener('scroll', () => { if (!R.raf) R.raf = requestAnimationFrame(() => { R.raf = 0; trackScroll(); }); }, { passive: true });
